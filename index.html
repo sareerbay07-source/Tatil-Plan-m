@@ -307,7 +307,7 @@ function showCityOnMap(loc,name){
 async function loadLivePlaces(name,loc){
  const box=$("choiceGrid");
  box.innerHTML='<p class="sub">📍 '+name+' çevresindeki gezi yerleri, restoranlar ve alışveriş noktaları aranıyor...</p>';
- const query='[out:json][timeout:25];(node(around:25000,'+loc.latitude+','+loc.longitude+')["tourism"~"attraction|museum|viewpoint|artwork|zoo|theme_park"];way(around:25000,'+loc.latitude+','+loc.longitude+')["tourism"~"attraction|museum|viewpoint"];node(around:25000,'+loc.latitude+','+loc.longitude+')["historic"];node(around:25000,'+loc.latitude+','+loc.longitude+')["amenity"~"restaurant|cafe"];node(around:25000,'+loc.latitude+','+loc.longitude+')["shop"="mall"];node(around:25000,'+loc.latitude+','+loc.longitude+')["tourism"="hotel"];);out center tags;';
+ const query='[out:json][timeout:35];(node(around:30000,'+loc.latitude+','+loc.longitude+')["tourism"~"attraction|museum|viewpoint|artwork|zoo|theme_park|hotel|hostel|guest_house|motel"];way(around:30000,'+loc.latitude+','+loc.longitude+')["tourism"~"attraction|museum|viewpoint|hotel|hostel|guest_house|motel"];node(around:30000,'+loc.latitude+','+loc.longitude+')["historic"];way(around:30000,'+loc.latitude+','+loc.longitude+')["historic"];node(around:30000,'+loc.latitude+','+loc.longitude+')["amenity"~"restaurant|cafe|cinema|theatre|arts_centre"];node(around:30000,'+loc.latitude+','+loc.longitude+')["shop"="mall"];way(around:30000,'+loc.latitude+','+loc.longitude+')["shop"="mall"];node(around:30000,'+loc.latitude+','+loc.longitude+')["leisure"~"water_park|amusement_arcade|sports_centre"];);out center tags;'
  try{
   const response=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:query});
   if(!response.ok)throw new Error("Veri servisi yanıt vermedi.");
@@ -329,13 +329,31 @@ async function loadLivePlaces(name,loc){
   if(!places.length)box.innerHTML='<p class="sub">Bu şehir çevresinde isimli yer bulunamadı. Başka bir şehir deneyebilirsin.</p>';
  }catch(e){box.innerHTML='<p class="sub">Canlı mekân verisi şu anda alınamadı. İnternet bağlantını kontrol edip tekrar şehir seç.</p>';}
 }
+async function findCommonsPhoto(title){
+ try{
+  const q=encodeURIComponent(title+" Türkiye");
+  const url="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch="+q+"&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=900";
+  const data=await(await fetch(url)).json();
+  const pages=Object.values(data.query?.pages||{});
+  const hit=pages.find(x=>/jpg|jpeg|png|webp/i.test(x.title));
+  return hit?.imageinfo?.[0]?.thumburl||"";
+ }catch(e){return "";}
+}
 function renderLivePlaces(places){
  const filtered=places.filter(p=>activeKind==="all"||p.kind===activeKind);
- $("choiceGrid").innerHTML=filtered.map((p,i)=>'<article class="choice-card"><div style="height:125px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe2ef,#e8dcff);font-size:48px">'+p.emoji+'</div><div class="choice-info"><span class="meta">'+p.label+'</span><h3>'+p.title.replace(/[<>&]/g,"")+'</h3><p>'+p.desc.replace(/[<>&]/g,"")+(p.address?'<br>'+p.address.replace(/[<>&]/g,""):"")+'</p><button data-live="'+i+'">＋ Rotama ekle</button></div></article>').join("");
- $("choiceGrid").querySelectorAll("[data-live]").forEach((b,i)=>b.onclick=()=>{
+ $("choiceGrid").innerHTML=filtered.map((p,i)=>'<article class="choice-card"><div class="photo-missing" id="placephoto'+i+'">'+p.emoji+'<br>Gerçek mekân görseli aranıyor…</div><div class="choice-info"><span class="meta">'+p.label+'</span><h3>'+p.title.replace(/[<>&]/g,"")+'</h3><p>'+p.desc.replace(/[<>&]/g,"")+(p.address?'<br>'+p.address.replace(/[<>&]/g,""):"")+'</p><button data-live="'+i+'">＋ Rotama ekle</button></div></article>').join("");
+ filtered.forEach(async(p,i)=>{
+  const el=$("placephoto"+i);
+  let src=p.image||"";
+  if(!src&&p.kind!=="hotel")src=await findCommonsPhoto(p.title);
+  if(el&&src&&src.startsWith("http"))el.outerHTML='<img src="'+src+'" alt="'+p.title.replace(/[<>&]/g,"")+' fotoğrafı" loading="lazy" style="width:100%;height:145px;object-fit:cover">';
+  else if(el)el.innerHTML=p.emoji+"<br>Bu mekân için doğrulanmış görsel bulunamadı.";
+ });
+ $("choiceGrid").querySelectorAll("[data-live]").forEach((btn,i)=>btn.onclick=()=>{
   const p=filtered[i],label=p.title+" · "+catalogCity.value;
   if(!route.includes(label))route.push(label);
-  selectedStops.push({name:p.title,lat:p.lat,lon:p.lon});addMapMarker(p.lat,p.lon,p.title,p.label);renderRoute();b.textContent="✓ Eklendi";b.disabled=true;
+  selectedStops.push({name:p.title,lat:p.lat,lon:p.lon});
+  addMapMarker(p.lat,p.lon,p.title,p.label);renderRoute();btn.textContent="✓ Eklendi";btn.disabled=true;
  });
 }
 async function loadCityData(name){
