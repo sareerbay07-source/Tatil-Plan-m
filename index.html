@@ -205,6 +205,13 @@ function hotelExamples(c){
 function renderHotels(){
  const c=hotelCity.value||"Antalya",n=Math.max(1,Number($("hotelNights").value)||1),people=Math.max(1,Number($("hotelPeople").value)||1);
  const budget=Number($("hotelBudget").value)||0,type=$("hotelType").value,stars=Number($("hotelStars").value)||0;
+ const liveHotels=(window.livePlaceResults||[]).filter(p=>p.kind==="hotel");
+ if(liveHotels.length){
+  $("hotelSummary").textContent=liveHotels.length+" gerçek harita kaydı bulundu · "+c+" çevresindeki konaklama yerleri. Fiyat ve müsaitlik bilgisi harita kayıtlarında bulunmayabilir.";
+  hotelGrid.innerHTML=liveHotels.map((h,i)=>'<article class="choice-card"><img src="'+hotelPhotos.room+'" alt="Otel oda konsept görseli" loading="lazy"><div class="choice-info"><span class="meta">HARİTA KAYDI · KONAKLAMA</span><h3>🏨 '+h.title.replace(/[<>&]/g,"")+'</h3><p>'+h.desc.replace(/[<>&]/g,"")+(h.address?'<br>'+h.address.replace(/[<>&]/g,""):"")+'</p><p>Konum ve tesis kaydı OpenStreetMap verilerinden alınmıştır. Oda, fiyat ve hizmet ayrıntıları doğrulanmamış olabilir.</p><button data-livehotel="'+i+'">＋ Rotama ekle</button></div></article>').join("");
+  hotelGrid.querySelectorAll("[data-livehotel]").forEach((b,i)=>b.onclick=()=>{const h=liveHotels[i],label="🏨 "+h.title+" ("+c+")";if(!route.includes(label))route.push(label);addMapMarker(h.lat,h.lon,h.title,"Konaklama");renderRoute();b.textContent="✓ Eklendi";b.disabled=true;});
+  return;
+ }
  const items=hotelExamples(c).filter(h=>(!budget||h.price<=budget)&&(type==="all"||h.type===type)&&h.stars>=stars);
  $("hotelSummary").textContent=items.length+" örnek seçenek gösteriliyor · "+n+" gece · "+people+" kişi. Fiyatlar yalnızca arayüz örneğidir.";
  hotelGrid.innerHTML=items.length?items.map((h,i)=>'<article class="choice-card"><img src="'+hotelPhotos[h.photo]+'" alt="Örnek konaklama görseli" loading="lazy"><div class="choice-info"><span class="meta">'+h.stars+' ★ · '+({hotel:"OTEL",boutique:"BUTİK OTEL",pension:"PANSİYON",resort:"TATİL KÖYÜ"}[h.type])+'</span><h3>🏨 '+h.name+'</h3><p>'+h.desc+'</p><p><b>'+h.price.toLocaleString("tr-TR")+' ₺ / gece</b><br>'+h.feature+'<br><b>Örnek toplam: '+(h.price*n).toLocaleString("tr-TR")+' ₺</b></p><button data-hotel="'+i+'">＋ Konaklamama ekle</button></div></article>').join(""):'<p class="sub">Bu filtrelere uygun örnek seçenek bulunamadı. Bütçeyi artırmayı veya filtreleri değiştirmeyi dene.</p>';
