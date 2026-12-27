@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#fff 0,transparent 28%),linear-gradient(135deg,#eaf8f7,#f1efff 48%,#fff5ed);min-height:100vh;background-attachment:fixed}header{background:linear-gradient(115deg,#164e63,#397f83 48%,#7462a6)}.panel{backdrop-filter:blur(14px);background:#ffffffeb;box-shadow:0 16px 42px #233e5010}.choice-card{box-shadow:0 7px 20px #3e42600c;transition:transform .2s}.choice-card:hover{transform:translateY(-3px)}.route-banner{background:linear-gradient(115deg,#e4f4f2,#f0edff);border:1px solid #dcebe9;border-radius:16px;padding:15px}.photo-missing{height:145px;display:grid;place-items:center;text-align:center;padding:15px;background:linear-gradient(135deg,#e8f3f1,#eee9fa);color:#62747c;font-size:12px}.season-note{font-size:12px;color:#60737b;line-height:1.5}
 header{padding:26px max(5vw,20px) 20px;background:linear-gradient(110deg,#f26fa9,#8c65d8);color:white}
 .top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:25px;letter-spacing:.2px}.brand span{font-size:13px;font-weight:600;display:block;opacity:.9;margin-top:3px}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:20px;background:#ffffff22;font-size:13px;font-weight:700}
+nav{display:none}
 .hero{max-width:1180px;margin:28px auto 0;padding:0 5vw 18px}.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.05;margin:0 0 10px}.hero p{margin:0;max-width:650px;opacity:.95}
 main{max-width:1180px;margin:26px auto;padding:0 20px 55px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.panel{background:#ffffffdf;border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:0 12px 35px #5d3d7910}.panel h2{margin:0 0 6px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:800;color:#5e526d}input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f36da922}
@@ -35,13 +35,36 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .filters button{background:#f5effb;color:#6849a9}.filters button.active{background:linear-gradient(100deg,var(--pink),var(--purple));color:white}
 @media(max-width:480px){.selection-grid{grid-template-columns:1fr 1fr}.choice-card img{height:100px}}
+/* Telefon uygulaması görünümü */
+body{padding-bottom:86px}
+header{position:sticky;top:0;z-index:800;padding:13px max(4vw,16px);box-shadow:0 8px 24px #35234b18}
+.top{max-width:1180px}.brand{font-size:20px}.brand span{font-size:11px}
+.hero{margin:10px auto 0;padding:0 max(4vw,16px) 5px}.hero h1{font-size:clamp(21px,3vw,30px);margin-bottom:4px}.hero p{font-size:12px;max-width:560px}
+main{margin:14px auto 30px;max-width:1180px}
+.app-screen{animation:screenIn .22s ease}
+@keyframes screenIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+.app-bottom-nav{position:fixed;z-index:1200;left:50%;bottom:10px;transform:translateX(-50%);width:min(720px,calc(100% - 18px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:#fffef9f2;border:1px solid #ffffff;box-shadow:0 10px 35px #39234b30;border-radius:22px;backdrop-filter:blur(18px)}
+.app-bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px;border-radius:14px;background:transparent;color:#756a84;font-size:10px;min-width:0}
+.app-bottom-nav button .nav-emoji{font-size:19px;line-height:1.1}
+.app-bottom-nav button.active{background:linear-gradient(120deg,#f36da9,#7655c9);color:white}
+.screen-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.screen-title h2{margin:0;font-size:22px}
+.screen-title p{margin:4px 0 0;color:var(--muted);font-size:12px}
+#plan{gap:14px}.panel{border-radius:20px}
+.selection-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.choice-card img{height:150px}
+.choice-card .photo-missing{height:150px}
+#choiceGrid:empty:after{content:"Önce gideceğin şehri seç; seçenekler burada açılacak.";display:block;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.top{align-items:center;flex-direction:row}.hero p{display:none}.hero h1{font-size:21px}.app-screen{min-height:55vh}}
+@media(max-width:480px){main{padding:0 12px 28px}.panel{padding:15px}.selection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice-card h3{font-size:12px}.choice-card p{font-size:10px}.choice-card img,.choice-card .photo-missing{height:112px}.choice-card .choice-info{padding:9px}.choice-card button{font-size:10px;padding:8px 5px}.formgrid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}.stats{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <header>
  <div class="top"><div class="brand">☀️ Tatil Planım <span>Hayalini kur, rotanı oluştur!</span></div>
- <nav><a href="#plan">Plan oluştur</a><a href="#kesfet">Keşfet</a><a href="#oteller">Oteller</a><a href="#rota">Rotam</a><a href="#cantam">Tatil çantam</a></nav></div>
+ <nav aria-label="Bölümler"></nav></div>
  <div class="hero"><h1>Bir sonraki maceran<br>nerede olsun? 🌴</h1><p>Türkiye'nin 7 bölgesini ve 81 ilini keşfet. Bütçeni belirle, görmek istediklerini seç ve kendi tatil planını oluştur.</p></div>
 </header>
 <main>
@@ -121,6 +144,13 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
  </div>
 </section>
 </main>
+<div class="app-bottom-nav" id="appBottomNav" aria-label="Uygulama menüsü">
+ <button class="active" data-screen="plan"><span class="nav-emoji">🏠</span><span>Planla</span></button>
+ <button data-screen="explore"><span class="nav-emoji">🧭</span><span>Keşfet</span></button>
+ <button data-screen="hotels"><span class="nav-emoji">🏨</span><span>Oteller</span></button>
+ <button data-screen="route"><span class="nav-emoji">🗺️</span><span>Rotam</span></button>
+ <button data-screen="bag"><span class="nav-emoji">🧳</span><span>Çantam</span></button>
+</div>
 <footer>☀️ Tatil Planım · Güzel anılar biriktirmen dileğiyle!</footer>
 <script>
 const regions={
@@ -143,8 +173,8 @@ $("searchCity").addEventListener("input",e=>{let q=e.target.value.toLocaleLowerC
 function add(c){if(!c)return;if(!route.includes(c))route.push(c);renderRoute(); if(all.includes(c))loadCityData(c);}
 $("addCity").onclick=()=>{add(allCities.value);};
 document.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>add(b.dataset.city));
-city.addEventListener("change",()=>{if(city.value){allCities.value=city.value;add(city.value);}});
-allCities.addEventListener("change",()=>{if(allCities.value)loadCityData(allCities.value);});
+city.addEventListener("change",()=>{if(city.value){allCities.value=city.value;add(city.value);showScreen("explore");}});
+allCities.addEventListener("change",()=>{if(allCities.value){city.value=allCities.value;catalogCity.value=allCities.value;hotelCity.value=allCities.value;add(allCities.value);showScreen("explore");}});
 function renderRoute(){
  $("stopCount").textContent=route.length+" durak";
  $("routeList").innerHTML=route.length?route.map((c,i)=>`<div class="check"><b>${i+1}.</b><span style="flex:1">${c}</span><button class="secondary" style="padding:7px 10px" data-remove="${i}">Kaldır</button></div>`).join(""):'<p class="sub">Henüz rota eklemedin. Keşfet bölümünden şehir seçebilirsin.</p>';
@@ -186,7 +216,7 @@ hotelCity.value="Antalya";
 let selectedHotel=null;
 function renderHotels(){const c=hotelCity.value||"Antalya",items=(window.livePlaceResults||[]).filter(p=>p.kind==="hotel");$("hotelSummary").textContent=items.length+" gerçek harita kaydı bulundu. Tesisin kendi fotoğrafı kayıtta varsa gösterilir; fiyat ve oda müsaitliği doğrulanmaz.";if(!items.length){hotelGrid.innerHTML='<p class="sub">Bu şehir çevresinde isimli konaklama kaydı bulunamadı. Uydurma otel ve fiyat göstermiyoruz; başka şehir seçip deneyebilirsin.</p>';return;}hotelGrid.innerHTML=items.map((h,i)=>'<article class="choice-card"><div class="photo-missing" id="hotelphoto'+i+'">📷<br>Tesis fotoğrafı aranıyor…</div><div class="choice-info"><span class="meta">HARİTA KAYDI · KONAKLAMA</span><h3>🏨 '+h.title.replace(/[<>&]/g,"")+'</h3><p>'+h.desc.replace(/[<>&]/g,"")+(h.address?'<br>'+h.address.replace(/[<>&]/g,""):"")+'</p><p><b>Tesis kaydındaki özellikler:</b><br>'+[h.pool?"Havuz etiketi var":"",h.internet?"İnternet etiketi var":"",h.breakfast?"Kahvaltı etiketi var":"",h.stars?"Yıldız: "+h.stars:""].filter(Boolean).join(" · ")+'<br>Fiyat ve oda müsaitliği doğrulanmıyor.</p><button data-livehotel="'+i+'">＋ Rotama ekle</button></div></article>').join("");items.forEach((h,i)=>{const el=$("hotelphoto"+i);if(h.image&&h.image.startsWith("http"))el.outerHTML='<img src="'+h.image+'" alt="'+h.title+' tesis fotoğrafı" loading="lazy" style="width:100%;height:145px;object-fit:cover">';else el.innerHTML='📷<br>Bu tesisin kendi paylaştığı fotoğraf harita kaydında bulunmuyor.';});hotelGrid.querySelectorAll("[data-livehotel]").forEach((b,i)=>b.onclick=()=>{const h=items[i],label="🏨 "+h.title+" ("+c+")";if(!route.includes(label))route.push(label);selectedStops.push({name:h.title,lat:h.lat,lon:h.lon});addMapMarker(h.lat,h.lon,h.title,"Konaklama");renderRoute();b.textContent="✓ Rotaya eklendi";b.disabled=true;});}
 $("findHotels").onclick=renderHotels;
-hotelCity.addEventListener("change",renderHotels);
+hotelCity.addEventListener("change",()=>{renderHotels();loadCityData(hotelCity.value);showScreen("hotels");});
 $("clearHotelFilters").onclick=()=>{$("hotelBudget").value="";$("hotelType").value="all";$("hotelStars").value="0";$("hotelNights").value=2;$("hotelPeople").value=2;renderHotels();};
 $("removeHotel").onclick=()=>{
  if(selectedHotel){const label="🏨 Konaklama: "+selectedHotel.name+" ("+selectedHotel.city+")";route=route.filter(x=>x!==label);}
@@ -258,7 +288,7 @@ function renderChoices(){
   renderRoute();b.textContent="✓ Eklendi";b.disabled=true;
  });
 }
-catalogCity.addEventListener("change",()=>{renderChoices();loadCityData(catalogCity.value);});
+catalogCity.addEventListener("change",()=>{renderChoices();loadCityData(catalogCity.value);showScreen("explore");});
 document.querySelectorAll("#kindFilters button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#kindFilters button").forEach(x=>x.classList.remove("active"));
  b.classList.add("active");activeKind=b.dataset.kind;renderChoices();
@@ -358,6 +388,7 @@ function renderLivePlaces(places){
 }
 async function loadCityData(name){
  if(!name)return;
+ [city,allCities,catalogCity,hotelCity].forEach(sel=>{if(sel&&[...sel.options].some(o=>o.value===name))sel.value=name;});
  try{
   const loc=await getCityCoords(name);
   await loadWeather(name,loc);
@@ -375,6 +406,24 @@ $("findHotels").onclick=()=>{renderHotels();if(hotelCity.value)loadCityData(hote
 hotelCity.addEventListener("change",()=>{renderHotels();loadCityData(hotelCity.value);});
 initMap();
 loadCityData("Antalya");
+
+
+/* Tek ekranda tek bölüm: telefon uygulaması gibi alt menüyle gezinme */
+const appScreens={
+ plan:document.getElementById("plan"),
+ explore:document.getElementById("selections"),
+ hotels:document.getElementById("oteller"),
+ route:document.getElementById("rota"),
+ bag:document.getElementById("cantam")
+};
+function showScreen(name){
+ Object.entries(appScreens).forEach(([key,el])=>{if(el){el.style.display=key===name?"":"none";el.classList.toggle("app-screen",key===name);}});
+ document.querySelectorAll("#appBottomNav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
+ if(name==="route"&&travelMap){setTimeout(()=>travelMap.invalidateSize(),80);}
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#appBottomNav button").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
+showScreen("plan");
 
 </script>
 </body></html>
