@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:800;padding:13px max(4vw,16px);box-shadow:0
 main{margin:14px auto 30px;max-width:1180px}main>section:not(#oteller):not(#selections):not(#rota):not(#cantam){display:none}
 .app-screen{animation:screenIn .22s ease}
 @keyframes screenIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
-.app-bottom-nav{position:fixed;z-index:1200;left:50%;bottom:10px;transform:translateX(-50%);width:min(720px,calc(100% - 18px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:#fffef9f2;border:1px solid #ffffff;box-shadow:0 10px 35px #39234b30;border-radius:22px;backdrop-filter:blur(18px)}
+.app-bottom-nav{position:fixed;z-index:1200;left:50%;bottom:10px;transform:translateX(-50%);width:min(720px,calc(100% - 18px));display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px;background:#fffef9f2;border:1px solid #ffffff;box-shadow:0 10px 35px #39234b30;border-radius:22px;backdrop-filter:blur(18px)}
 .app-bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px;border-radius:14px;background:transparent;color:#756a84;font-size:10px;min-width:0}
 .app-bottom-nav button .nav-emoji{font-size:19px;line-height:1.1}
 .app-bottom-nav button.active{background:linear-gradient(120deg,#f36da9,#7655c9);color:white}
@@ -143,6 +143,53 @@ main{margin:14px auto 30px;max-width:1180px}main>section:not(#oteller):not(#sele
   <article class="place"><div class="visual">🛍️</div><div class="info"><h3>Eğlence ve alışveriş</h3><p>Yerel çarşıları, etkinlikleri ve eğlence alanlarını planına kat.</p></div></article>
  </div>
 </section>
+
+<section class="panel section" id="extras" style="display:none">
+ <div class="screen-title"><div><h2>✨ Tatil asistanım</h2><p>Favoriler, anılar, yol bütçesi, hatırlatmalar ve ortak planın.</p></div><span class="pill">Ek özellikler</span></div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>🚗 Ulaşım ve yol masrafı</h2><p class="sub">Yakıt ve diğer yol giderlerini hesapla.</p>
+  <div class="formgrid">
+   <div class="field"><label for="xKm">Toplam yol (km)</label><input id="xKm" type="number" min="0" placeholder="Örn. 420"></div>
+   <div class="field"><label for="xConsumption">100 km'de tüketim (L)</label><input id="xConsumption" type="number" min="0" step=".1" value="7"></div>
+   <div class="field"><label for="xFuel">Litre fiyatı (₺)</label><input id="xFuel" type="number" min="0" step=".01" placeholder="Güncel fiyatı gir"></div>
+   <div class="field"><label for="xOther">Diğer yol giderleri (₺)</label><input id="xOther" type="number" min="0" value="0"></div>
+  </div><div class="actions"><button id="xCalc">Yol masrafını hesapla</button></div><p class="note" id="xResult">Yakıt, otoyol, köprü ve diğer giderler ayrı hesaplanır.</p>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>💜 Favorilerim</h2><p class="sub">Beğendiğin yerleri kaydet.</p>
+  <div class="formgrid"><div class="field"><label for="xFavName">Yer adı</label><input id="xFavName" placeholder="Plaj, müze, restoran..."></div><div class="field"><label for="xFavCity">Şehir</label><input id="xFavCity" placeholder="Şehir"></div></div>
+  <div class="actions"><button id="xFavAdd">＋ Favorilere ekle</button></div><div id="xFavList" class="list" style="margin-top:12px"></div>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>📔 Tatil günlüğüm</h2><p class="sub">Gezinden notlarını tarihleriyle sakla.</p>
+  <div class="formgrid"><div class="field"><label for="xDiaryDate">Tarih</label><input id="xDiaryDate" type="date"></div><div class="field"><label for="xDiaryCity">Şehir</label><input id="xDiaryCity" placeholder="Şehir"></div><div class="field full"><label for="xDiaryText">Anın / notun</label><input id="xDiaryText" placeholder="Bugün neler yaptın?"></div></div>
+  <div class="actions"><button id="xDiaryAdd">Notu kaydet</button></div><div id="xDiaryList" class="list" style="margin-top:12px"></div>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>📸 Tatil fotoğraf albümüm</h2><p class="sub">Fotoğraflarını bu cihazda görüntüle. Büyük albümler cihaz depolamasını kullanabilir.</p>
+  <div class="field"><label for="xPhotos">Fotoğraf seç</label><input id="xPhotos" type="file" accept="image/*" multiple></div><div id="xAlbum" class="selection-grid" style="margin-top:12px"></div>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>⏰ Hatırlatmalarım</h2><p class="sub">Bilet, gezi saati veya hazırlık için hatırlatma oluştur.</p>
+  <div class="formgrid"><div class="field"><label for="xReminder">Hatırlatma</label><input id="xReminder" placeholder="Örn. Müze biletini kontrol et"></div><div class="field"><label for="xReminderDate">Tarih ve saat</label><input id="xReminderDate" type="datetime-local"></div></div>
+  <div class="actions"><button id="xReminderAdd">Hatırlatma ekle</button></div><div id="xReminderList" class="list" style="margin-top:12px"></div><p class="note">Hatırlatmalar uygulama içinde saklanır; bildirim izni ve tarayıcı desteği olmadan arka planda bildirim garantisi verilmez.</p>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>🤝 Ortak tatil planı</h2><p class="sub">Plan özetini arkadaşlarınla paylaşarak birlikte düzenleyin.</p>
+  <div class="actions"><button id="xShare">Plan özetini paylaş</button><button class="secondary" id="xCopy">Plan metnini kopyala</button></div><p class="note" id="xShareStatus">Paylaşım, cihazının paylaşım veya kopyalama özelliğini kullanır. Ortak canlı düzenleme için ayrıca çevrimiçi bir veritabanı bağlantısı gerekir.</p>
+ </div>
+ <div class="panel" style="padding:16px;margin-bottom:14px">
+  <h2>🧠 Akıllı tatil asistanı</h2><p class="sub">Seçtiğin şehir, süre ve bütçeye göre plan önerisi al.</p>
+  <div class="actions"><button id="xSuggest">Bana öneri hazırla</button><button class="secondary" id="xSaveOffline">Planımı çevrimdışı kaydet</button><button class="secondary" id="xLoadOffline">Kayıtlı planı aç</button></div>
+  <div id="xAssistant" class="route-banner" style="margin-top:12px">Tatil bilgilerini girdikten sonra öneri oluşturabilirsin.</div>
+ </div>
+ <div class="panel" style="padding:16px">
+  <h2>⭐ Mekân değerlendirmelerim</h2><p class="sub">Ziyaret ettiğin yerler için kendi puanını ve yorumunu sakla.</p>
+  <div class="formgrid"><div class="field"><label for="xReviewPlace">Mekân</label><input id="xReviewPlace" placeholder="Mekân adı"></div><div class="field"><label for="xReviewScore">Puanın</label><select id="xReviewScore"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div><div class="field full"><label for="xReviewText">Yorumun</label><input id="xReviewText" placeholder="Deneyimini yaz"></div></div>
+  <div class="actions"><button id="xReviewAdd">Değerlendirmeyi kaydet</button></div><div id="xReviewList" class="list" style="margin-top:12px"></div>
+ </div>
+</section>
+
 </main>
 <div class="app-bottom-nav" id="appBottomNav" aria-label="Uygulama menüsü">
  <button class="active" data-screen="plan"><span class="nav-emoji">🏠</span><span>Planla</span></button>
@@ -150,6 +197,7 @@ main{margin:14px auto 30px;max-width:1180px}main>section:not(#oteller):not(#sele
  <button data-screen="hotels"><span class="nav-emoji">🏨</span><span>Oteller</span></button>
  <button data-screen="route"><span class="nav-emoji">🗺️</span><span>Rotam</span></button>
  <button data-screen="bag"><span class="nav-emoji">🧳</span><span>Çantam</span></button>
+ <button data-screen="extras"><span class="nav-emoji">✨</span><span>Diğer</span></button>
 </div>
 <footer>☀️ Tatil Planım · Güzel anılar biriktirmen dileğiyle!</footer>
 <script>
@@ -408,13 +456,42 @@ initMap();
 loadCityData("Antalya");
 
 
+
+/* Tatil Planım - seçilen geliştirme özellikleri */
+const xStore=(k,v)=>{try{localStorage.setItem("tatil_"+k,JSON.stringify(v));}catch(e){}};
+const xRead=(k,d=[])=>{try{return JSON.parse(localStorage.getItem("tatil_"+k)||"null")??d;}catch(e){return d;}};
+const xEsc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function xRenderList(id,key,render){const el=document.getElementById(id);if(!el)return;const a=xRead(key);el.innerHTML=a.length?a.map((v,i)=>render(v,i)).join(""):'<p class="sub">Henüz kayıt yok.</p>';el.querySelectorAll("[data-xremove]").forEach(b=>b.onclick=()=>{const list=xRead(key);list.splice(Number(b.dataset.xremove),1);xStore(key,list);xRenderAll();});}
+function xRenderAll(){
+ xRenderList("xFavList","favorites",(v,i)=>'<div class="check"><span>💜 '+xEsc(v.name)+' · '+xEsc(v.city)+'</span><button class="secondary" data-xremove="'+i+'">Sil</button></div>');
+ xRenderList("xDiaryList","diary",(v,i)=>'<div class="check"><span>📔 '+xEsc(v.date)+' · '+xEsc(v.city)+' — '+xEsc(v.note)+'</span><button class="secondary" data-xremove="'+i+'">Sil</button></div>');
+ xRenderList("xReminderList","reminders",(v,i)=>'<div class="check"><span>⏰ '+xEsc(v.date)+' · '+xEsc(v.text)+'</span><button class="secondary" data-xremove="'+i+'">Sil</button></div>');
+ xRenderList("xReviewList","reviews",(v,i)=>'<div class="check"><span>⭐ '+xEsc(v.place)+' · '+v.score+'/5 — '+xEsc(v.note)+'</span><button class="secondary" data-xremove="'+i+'">Sil</button></div>');
+ const album=xRead("album",[]),box=document.getElementById("xAlbum");if(box)box.innerHTML=album.map((v,i)=>'<div class="choice-card"><img src="'+v+'" alt="Tatil fotoğrafı"><div class="choice-info"><button class="secondary" data-albumremove="'+i+'">Fotoğrafı kaldır</button></div></div>').join("");
+ if(box)box.querySelectorAll("[data-albumremove]").forEach(b=>b.onclick=()=>{const a=xRead("album",[]);a.splice(+b.dataset.albumremove,1);xStore("album",a);xRenderAll();});
+}
+document.getElementById("xCalc").onclick=()=>{const km=+document.getElementById("xKm").value,cons=+document.getElementById("xConsumption").value,fuel=+document.getElementById("xFuel").value,other=+document.getElementById("xOther").value;if(!(km>0&&cons>0&&fuel>0)){document.getElementById("xResult").textContent="Lütfen yol, tüketim ve litre fiyatı alanlarını doldur.";return;}const liters=km*cons/100,cost=liters*fuel+other;document.getElementById("xResult").textContent="Tahmini yakıt: "+liters.toFixed(1)+" L · Toplam yol gideri: "+cost.toLocaleString("tr-TR",{style:"currency",currency:"TRY"});};
+document.getElementById("xFavAdd").onclick=()=>{const name=document.getElementById("xFavName").value.trim(),city=document.getElementById("xFavCity").value.trim();if(!name)return;const a=xRead("favorites");a.push({name,city});xStore("favorites",a);document.getElementById("xFavName").value="";xRenderAll();};
+document.getElementById("xDiaryAdd").onclick=()=>{const note=document.getElementById("xDiaryText").value.trim();if(!note)return;const a=xRead("diary");a.push({date:document.getElementById("xDiaryDate").value||new Date().toLocaleDateString("tr-TR"),city:document.getElementById("xDiaryCity").value,note});xStore("diary",a);document.getElementById("xDiaryText").value="";xRenderAll();};
+document.getElementById("xPhotos").onchange=async e=>{const a=xRead("album",[]);for(const f of [...e.target.files]){if(!f.type.startsWith("image/"))continue;if(f.size>1800000){alert(f.name+" büyük olduğu için albüme eklenmedi. Daha küçük bir fotoğraf seç.");continue;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});a.push(data);}xStore("album",a);xRenderAll();e.target.value="";};
+document.getElementById("xReminderAdd").onclick=()=>{const text=document.getElementById("xReminder").value.trim(),date=document.getElementById("xReminderDate").value;if(!text||!date)return;const a=xRead("reminders");a.push({text,date});xStore("reminders",a);document.getElementById("xReminder").value="";xRenderAll();};
+function xPlanText(){const city=document.getElementById("city")?.value||document.getElementById("catalogCity")?.value||"Belirtilmedi";const stops=(typeof route!=="undefined"?route:[]);return "Tatil Planım\nŞehir: "+city+"\nTarih: "+(document.getElementById("start")?.value||"Belirtilmedi")+"\nGün: "+(document.getElementById("days")?.value||"—")+"\nKişi: "+(document.getElementById("people")?.value||"—")+"\nBütçe: "+(document.getElementById("budget")?.value||"Belirtilmedi")+" TL\nDuraklar:\n"+(stops.length?stops.map((s,i)=>(i+1)+". "+s).join("\n"):"Henüz durak eklenmedi");}
+document.getElementById("xCopy").onclick=async()=>{try{await navigator.clipboard.writeText(xPlanText());document.getElementById("xShareStatus").textContent="Plan metni kopyalandı.";}catch(e){document.getElementById("xShareStatus").textContent=xPlanText();}};
+document.getElementById("xShare").onclick=async()=>{const t=xPlanText();if(navigator.share){try{await navigator.share({title:"Tatil Planım",text:t});}catch(e){}}else{document.getElementById("xShareStatus").textContent="Cihazında paylaşım menüsü yok. Plan metnini kopyalayabilirsin.";}}
+document.getElementById("xSuggest").onclick=()=>{const city=document.getElementById("city")?.value||document.getElementById("catalogCity")?.value||"seçtiğin şehir";const days=Math.max(1,Math.min(30,+document.getElementById("days")?.value||3));const budget=+document.getElementById("budget")?.value||0;const stops=typeof route!=="undefined"?route:[];let msg="🌴 "+city+" için "+days+" günlük tatil taslağı. ";msg+=budget?"Belirttiğin toplam bütçe "+budget.toLocaleString("tr-TR")+" TL. ":"Henüz bütçe girmedin; önce yaklaşık bütçeni belirle. ";msg+=stops.length?"Rotana "+stops.length+" durak eklemişsin. Durakları yakınlıklarına göre grupla ve her güne 2-4 ana etkinlik koy. ":"Önce Keşfet bölümünden görmek istediğin yerleri rotana ekle. ";msg+="Her gün için ulaşım ve yemek payı ayır; ziyaret saatleri ile giriş ücretlerini gitmeden önce doğrula. Hava tahminine göre açık hava etkinliklerini düzenle.";document.getElementById("xAssistant").textContent=msg;};
+document.getElementById("xSaveOffline").onclick=()=>{const data={text:xPlanText(),route:typeof route!=="undefined"?route:[],savedAt:new Date().toISOString()};xStore("offlinePlan",data);document.getElementById("xAssistant").textContent="Plan bu cihazın tarayıcısına kaydedildi. Daha önce açılmış sayfa ve veriler internet yokken her zaman güncel kalmayabilir.";};
+document.getElementById("xLoadOffline").onclick=()=>{const d=xRead("offlinePlan",null);if(!d){document.getElementById("xAssistant").textContent="Bu cihazda kayıtlı çevrimdışı plan bulunamadı.";return;}document.getElementById("xAssistant").textContent="Kayıtlı plan ("+new Date(d.savedAt).toLocaleString("tr-TR")+")\n"+d.text;};
+document.getElementById("xReviewAdd").onclick=()=>{const place=document.getElementById("xReviewPlace").value.trim();if(!place)return;const a=xRead("reviews");a.push({place,score:document.getElementById("xReviewScore").value,note:document.getElementById("xReviewText").value});xStore("reviews",a);document.getElementById("xReviewText").value="";xRenderAll();};
+xRenderAll();
+
 /* Tek ekranda tek bölüm: telefon uygulaması gibi alt menüyle gezinme */
 const appScreens={
  plan:document.getElementById("plan"),
  explore:document.getElementById("selections"),
  hotels:document.getElementById("oteller"),
  route:document.getElementById("rota"),
- bag:document.getElementById("cantam")
+ bag:document.getElementById("cantam"),
+ extras:document.getElementById("extras")
 };
 function showScreen(name){
  Object.entries(appScreens).forEach(([key,el])=>{if(el){el.style.display=key===name?"":"none";el.classList.toggle("app-screen",key===name);}});
