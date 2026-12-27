@@ -6,7 +6,7 @@
 <title>Tatil Planım | Hayalini kur, rotanı oluştur</title>
 <style>
 :root{--pink:#f36da9;--purple:#7655c9;--ink:#302744;--muted:#766d83;--paper:#fffafd;--line:#f0e5f2;--mint:#dff8f0}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff2f8,#f4efff 55%,#effbfa);min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#fff 0,transparent 28%),linear-gradient(135deg,#eaf8f7,#f1efff 48%,#fff5ed);min-height:100vh;background-attachment:fixed}header{background:linear-gradient(115deg,#164e63,#397f83 48%,#7462a6)}.panel{backdrop-filter:blur(14px);background:#ffffffeb;box-shadow:0 16px 42px #233e5010}.choice-card{box-shadow:0 7px 20px #3e42600c;transition:transform .2s}.choice-card:hover{transform:translateY(-3px)}.route-banner{background:linear-gradient(115deg,#e4f4f2,#f0edff);border:1px solid #dcebe9;border-radius:16px;padding:15px}.photo-missing{height:145px;display:grid;place-items:center;text-align:center;padding:15px;background:linear-gradient(135deg,#e8f3f1,#eee9fa);color:#62747c;font-size:12px}.season-note{font-size:12px;color:#60737b;line-height:1.5}
 header{padding:26px max(5vw,20px) 20px;background:linear-gradient(110deg,#f26fa9,#8c65d8);color:white}
 .top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:25px;letter-spacing:.2px}.brand span{font-size:13px;font-weight:600;display:block;opacity:.9;margin-top:3px}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:20px;background:#ffffff22;font-size:13px;font-weight:700}
@@ -51,7 +51,7 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
   <div class="formgrid">
    <div class="field"><label for="region">Bölge</label><select id="region"><option value="">Tüm bölgeler</option></select></div>
    <div class="field"><label for="city">Şehir</label><select id="city"><option value="">Önce bölge seç veya şehir seç</option></select></div>
-   <div class="field"><label for="start">Başlangıç tarihi</label><input id="start" type="date"></div>
+   <div class="field"><label for="start">Başlangıç tarihi</label><input id="start" type="date"></div><div class="field"><label for="season">Hangi mevsimde tatil?</label><select id="season"><option value="summer">☀️ Yaz</option><option value="spring">🌸 İlkbahar</option><option value="autumn">🍂 Sonbahar</option><option value="winter">❄️ Kış</option></select></div>
    <div class="field"><label for="days">Kaç gün?</label><input id="days" type="number" min="1" max="30" value="3"></div>
    <div class="field"><label for="people">Kaç kişi?</label><input id="people" type="number" min="1" max="20" value="2"></div>
    <div class="field"><label for="budget">Toplam bütçe (₺)</label><input id="budget" type="number" min="0" placeholder="Örn. 15000"></div>
@@ -68,14 +68,6 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
   <div class="field"><label for="searchCity">Şehir ara</label><input id="searchCity" placeholder="Şehir adı yaz..."></div>
   <div class="field" style="margin-top:12px"><label for="allCities">81 il arasından seç</label><select id="allCities"></select></div>
   <div class="actions"><button class="secondary" id="addCity">＋ Şehri rotama ekle</button></div>
-  <div class="section">
-   <div class="sectionhead"><h2>İlham veren duraklar</h2><span class="pill">Örnek keşifler</span></div>
-   <div class="cards">
-    <article class="place"><div class="visual">🏖️</div><div class="info"><h3>Antalya</h3><p>Plajlar, antik kentler ve Akdeniz lezzetleri.</p><button data-city="Antalya">Rotama ekle</button></div></article>
-    <article class="place"><div class="visual">🎈</div><div class="info"><h3>Nevşehir</h3><p>Kapadokya manzaraları ve peri bacaları.</p><button data-city="Nevşehir">Rotama ekle</button></div></article>
-    <article class="place"><div class="visual">🌊</div><div class="info"><h3>İzmir</h3><p>Ege kıyıları, tarihi sokaklar ve güzel koylar.</p><button data-city="İzmir">Rotama ekle</button></div></article>
-   </div>
-  </div>
   <div class="section panel" style="padding:15px;background:linear-gradient(110deg,#e7f8ff,#f3eaff)"><div class="sectionhead"><div><h2>🌤️ Canlı hava durumu</h2><p class="sub" style="margin:4px 0 0">Seçtiğin şehir için uygulama içinde hava tahmini.</p></div><span class="pill" id="weatherCity">Şehir bekleniyor</span></div><div id="weatherContent" class="weather"><div><strong>Şehir seçildiğinde hava durumu yüklenecek.</strong><p>Güncel durum ve 5 günlük tahmin burada gösterilir.</p></div><div style="font-size:35px">⛅</div></div></div>
  </section>
 </div>
@@ -111,13 +103,14 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
 <section class="panel section" id="rota">
  <div class="sectionhead"><div><h2>🗺️ Benim tatil rotam</h2><p class="sub" style="margin:4px 0 0">Eklediğin şehirler ve oluşturduğun günlük plan burada görünür.</p></div><span class="pill" id="stopCount">0 durak</span></div>
  <div id="routeList" class="list"><p class="sub">Henüz rota eklemedin. Keşfet bölümünden şehir seçebilirsin.</p></div>
- <div class="actions"><button id="buildRoute">🧭 Günlük programı hazırla</button><button class="secondary" id="clearRoute">Rotayı temizle</button></div>
+ <div class="actions"><button id="buildRoute">🧭 Günlük programı hazırla</button><button id="drawRoute" class="secondary">🗺️ Güzergâhı çiz</button><button id="myLocation" class="secondary">📍 Konumumu göster</button><button class="secondary" id="clearRoute">Rotayı temizle</button></div><div class="route-banner section"><b>🚗 Yol güzergâhın</b><p id="routeStatus" class="sub" style="margin:5px 0">Rotana durak ekle, güzergâhı haritada çiz ve konumunu aç.</p><div id="routeSteps" class="list"></div></div>
  <div class="section" id="itineraryWrap" style="display:none"><h2>📅 Tatil takvimim</h2><div id="itinerary" class="itinerary" style="margin-top:12px"></div></div>
  <div class="section"><div class="sectionhead"><div><h2>🗺️ Haritam</h2><p class="sub" style="margin:4px 0 0">Seçtiğin şehir, otel ve gezi durakları aynı haritada işaretlenir.</p></div><span class="pill">Uygulama içi harita</span></div><div id="travelMap" style="height:390px;border-radius:16px;overflow:hidden;background:#e5f1e9"></div><p class="note">Harita bu sayfanın içinde açılır. Harita altlığı internet bağlantısıyla yüklenir.</p></div>
 </section>
 <section class="panel section" id="cantam">
- <div class="sectionhead"><div><h2>🧴 Tatil çantam</h2><p class="sub" style="margin:4px 0 0">Hazırladıklarını işaretle; listen bu tarayıcıda saklanır.</p></div><span class="pill" id="packProgress">0/10 hazır</span></div>
- <div class="list" id="packingList"></div>
+ <div class="sectionhead"><div><h2>🧴 Tatil çantam</h2><p class="sub">Mevsime ve tatil türüne göre çantanı hazırla.</p></div><span class="pill" id="packProgress">0/10 hazır</span></div>
+<div class="formgrid"><div class="field"><label for="bagTripType">Tatil türü</label><select id="bagTripType"><option value="beach">🏖️ Deniz ve plaj</option><option value="nature">🌲 Doğa ve kamp</option><option value="city">🏙️ Şehir ve alışveriş</option><option value="culture">🏛️ Tarih ve kültür</option><option value="winter">⛷️ Kış tatili</option><option value="family">👨‍👩‍👧 Aile tatili</option></select></div><div class="field"><label for="bagSeason">Mevsim</label><select id="bagSeason"><option value="summer">Yaz</option><option value="spring">İlkbahar</option><option value="autumn">Sonbahar</option><option value="winter">Kış</option></select></div></div>
+<div class="actions"><button id="makeBag">🧳 Çantamı hazırla</button><button class="secondary" id="clearBag">İşaretleri sıfırla</button></div><p id="bagReminder" class="season-note">Eksik kalanlar burada hatırlatılacak.</p><div class="list" id="packingList"></div>
 </section>
 <section class="panel section">
  <div class="sectionhead"><h2>🍽️ Tatilde neler yapabilirim?</h2><span class="pill">Fikir köşesi</span></div>
@@ -140,7 +133,7 @@ const regions={
 "Karadeniz":["Amasya","Artvin","Bartın","Bayburt","Bolu","Çorum","Düzce","Giresun","Gümüşhane","Karabük","Kastamonu","Ordu","Rize","Samsun","Sinop","Tokat","Trabzon","Zonguldak"]
 };
 const all=Object.values(regions).flat().sort((a,b)=>a.localeCompare(b,"tr"));
-const $=id=>document.getElementById(id);let route=[]; let travelMap=null, mapMarkers=[], activeCityCoords=null;
+const $=id=>document.getElementById(id);let route=[]; let selectedStops=[]; let travelMap=null, mapMarkers=[], activeCityCoords=null, routeLine=null, userMarker=null;
 const region=$("region"),city=$("city"),allCities=$("allCities");
 Object.keys(regions).forEach(r=>region.add(new Option(r,r)));
 all.forEach(c=>allCities.add(new Option(c,c)));
@@ -173,57 +166,25 @@ function makeItinerary(days){
  $("itinerary").innerHTML=Array.from({length:days},(_,i)=>{let place=route[i%route.length],task=activities[i%activities.length];if(style==="Deniz ve plaj")task=["Sahil ve plajları keşfet.","Deniz kenarında dinlen, gün batımını izle.","Kıyı kasabalarını ve koyları gez."][i%3];if(style==="Tarih ve kültür")task=["Tarihi yapıları ve müzeleri gez.","Şehrin eski sokaklarını keşfet.","Kültürel noktaları ziyaret et."][i%3];if(interest)task+=" İlgi alanın: "+interest+".";return `<div class="day"><strong>Gün ${i+1}</strong><div><b>${place}</b><p>${task}</p></div></div>`}).join("");
 }
 $("buildRoute").onclick=()=>makeItinerary(Math.max(1,Math.min(30,Number($("days").value)||1)));
-$("clearRoute").onclick=()=>{route=[];renderRoute();$("itineraryWrap").style.display="none";};
+$("clearRoute").onclick=()=>{route=[];selectedStops=[];if(routeLine&&travelMap)travelMap.removeLayer(routeLine);routeLine=null;$("routeSteps").innerHTML="";$("routeStatus").textContent="Rota temizlendi.";renderRoute();$("itineraryWrap").style.display="none";};
 $("reset").onclick=()=>{["start","budget","interests","searchCity"].forEach(id=>$(id).value="");$("days").value=3;$("people").value=2;$("stay").selectedIndex=0;$("style").selectedIndex=0;region.value="";updateCityOptions();$("budgetPer").textContent="—";$("daily").textContent="—";$("tripDays").textContent="3";};
-const pack=["Kimlik ve gerekli belgeler","Telefon ve şarj aleti","Cüzdan ve ulaşım kartı","Kıyafet ve yedek kıyafet","Pijama","Diş fırçası ve kişisel bakım ürünleri","Güneş kremi ve şapka","Rahat ayakkabı","İlaçların (gerekiyorsa)","Kitap, kulaklık veya oyun"];
-const saved=JSON.parse(localStorage.getItem("tatilCantam")||"{}");
-$("packingList").innerHTML=pack.map((x,i)=>`<label class="check"><input type="checkbox" data-pack="${i}" ${saved[i]?"checked":""}><span>${x}</span></label>`).join("");
-function progress(){let n=document.querySelectorAll("[data-pack]:checked").length;$("packProgress").textContent=n+"/"+pack.length+" hazır";}
-document.querySelectorAll("[data-pack]").forEach(el=>el.addEventListener("change",()=>{saved[el.dataset.pack]=el.checked;localStorage.setItem("tatilCantam",JSON.stringify(saved));progress();}));
-progress();renderRoute();
+let pack=[];const saved=JSON.parse(localStorage.getItem("tatilCantam")||"{}");
+const base=["Kimlik ve gerekli belgeler","Telefon ve şarj aleti","Cüzdan ve ulaşım kartı","Günlük kıyafet ve iç çamaşırı","Yedek kıyafet","Pijama","Diş fırçası ve kişisel bakım","Gerekli kişisel ilaçlar","Rahat ayakkabı","Kulaklık veya kitap"];
+const extra={beach:["Mayo veya deniz şortu","Havlu","Terlik","Güneş kremi","Şapka ve güneş gözlüğü","Plaj çantası","Su matarası"],nature:["Yürüyüş ayakkabısı","Yağmurluk","Sırt çantası","Matara","El feneri","Yedek çorap","Böcek kovucu"],city:["Günlük rahat ayakkabı","Küçük çanta","Powerbank","İnce hırka"],culture:["Rahat yürüyüş ayakkabısı","Şapka","Su matarası","Müze/öğrenci kartı"],winter:["Kalın mont","Atkı, bere ve eldiven","Termal içlik","Su geçirmez ayakkabı","Kalın çorap"],family:["Yedek kıyafet","Islak mendil","Atıştırmalık kutusu","Küçük oyun veya kitap"]};
+const season={summer:["Güneş kremi","Şapka","Güneş gözlüğü","İnce kıyafet"],spring:["İnce mont","Şemsiye","Katmanlı kıyafet"],autumn:["Yağmurluk","Hırka","Kapalı ayakkabı"],winter:["Kalın mont","Atkı ve bere","Eldiven","Termal kıyafet"]};
+function buildBag(){pack=[...new Set([...base,...(extra[$("bagTripType").value]||[]),...(season[$("bagSeason").value]||[])])];$("packingList").innerHTML=pack.map((x,i)=>'<label class="check"><input type="checkbox" data-pack="'+i+'" '+(saved[x]?"checked":"")+'><span>'+x+'</span></label>').join("");document.querySelectorAll("[data-pack]").forEach(el=>el.addEventListener("change",()=>{saved[pack[+el.dataset.pack]]=el.checked;localStorage.setItem("tatilCantam",JSON.stringify(saved));progress();}));progress();remindBag();}
+function progress(){const c=[...document.querySelectorAll("[data-pack]")];$("packProgress").textContent=c.filter(x=>x.checked).length+"/"+c.length+" hazır";}
+function remindBag(){const m=[...document.querySelectorAll("[data-pack]:not(:checked)")].map(x=>pack[+x.dataset.pack]);$("bagReminder").textContent=m.length?"🔔 Unutma: "+m.slice(0,5).join(", ")+(m.length>5?" ve "+(m.length-5)+" şey daha":"")+" henüz işaretlenmedi.":"🎉 Listedeki her şeyi hazırladın.";}
+$("makeBag").onclick=buildBag;$("clearBag").onclick=()=>{document.querySelectorAll("[data-pack]").forEach(x=>{x.checked=false;saved[pack[+x.dataset.pack]]=false;});localStorage.setItem("tatilCantam",JSON.stringify(saved));progress();remindBag();};
+$("bagTripType").addEventListener("change",buildBag);$("bagSeason").addEventListener("change",buildBag);$("season").addEventListener("change",()=>{$("bagSeason").value=$("season").value;buildBag();});buildBag();renderRoute();
 
 
 /* Otel seçimi: şu an örnek veriler kullanılır; gerçek rezervasyon verisi değildir. */
 const hotelCity=$("hotelCity"),hotelGrid=$("hotelGrid");
 all.forEach(c=>hotelCity.add(new Option(c,c)));
 hotelCity.value="Antalya";
-const hotelPhotos={
- resort:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
- boutique:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80",
- room:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
- pool:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
-};
 let selectedHotel=null;
-function hotelExamples(c){
- return [
-  {name:c+" Sahil Oteli",type:"hotel",stars:4,price:3200,feature:"Kahvaltı • Wi-Fi • Resepsiyon",photo:"resort",desc:"Merkezi konum için örnek otel kartı."},
-  {name:c+" Butik Konak",type:"boutique",stars:3,price:2100,feature:"Wi-Fi • Aile odası • Teras",photo:"boutique",desc:"Daha küçük ve sakin konaklama konsepti."},
-  {name:c+" Tatil Resort",type:"resort",stars:5,price:5900,feature:"Havuz • Kahvaltı • Bahçe",photo:"pool",desc:"Tatil köyü konseptini gösteren örnek seçenek."},
-  {name:c+" Merkez Pansiyon",type:"pension",stars:2,price:1450,feature:"Wi-Fi • Merkezi konum",photo:"room",desc:"Ekonomik konaklama konsepti."}
- ];
-}
-function renderHotels(){
- const c=hotelCity.value||"Antalya",n=Math.max(1,Number($("hotelNights").value)||1),people=Math.max(1,Number($("hotelPeople").value)||1);
- const budget=Number($("hotelBudget").value)||0,type=$("hotelType").value,stars=Number($("hotelStars").value)||0;
- const liveHotels=(window.livePlaceResults||[]).filter(p=>p.kind==="hotel");
- if(liveHotels.length){
-  $("hotelSummary").textContent=liveHotels.length+" gerçek harita kaydı bulundu · "+c+" çevresindeki konaklama yerleri. Fiyat ve müsaitlik bilgisi harita kayıtlarında bulunmayabilir.";
-  hotelGrid.innerHTML=liveHotels.map((h,i)=>'<article class="choice-card"><img src="'+hotelPhotos.room+'" alt="Otel oda konsept görseli" loading="lazy"><div class="choice-info"><span class="meta">HARİTA KAYDI · KONAKLAMA</span><h3>🏨 '+h.title.replace(/[<>&]/g,"")+'</h3><p>'+h.desc.replace(/[<>&]/g,"")+(h.address?'<br>'+h.address.replace(/[<>&]/g,""):"")+'</p><p>Konum ve tesis kaydı OpenStreetMap verilerinden alınmıştır. Oda, fiyat ve hizmet ayrıntıları doğrulanmamış olabilir.</p><button data-livehotel="'+i+'">＋ Rotama ekle</button></div></article>').join("");
-  hotelGrid.querySelectorAll("[data-livehotel]").forEach((b,i)=>b.onclick=()=>{const h=liveHotels[i],label="🏨 "+h.title+" ("+c+")";if(!route.includes(label))route.push(label);addMapMarker(h.lat,h.lon,h.title,"Konaklama");renderRoute();b.textContent="✓ Eklendi";b.disabled=true;});
-  return;
- }
- const items=hotelExamples(c).filter(h=>(!budget||h.price<=budget)&&(type==="all"||h.type===type)&&h.stars>=stars);
- $("hotelSummary").textContent=items.length+" örnek seçenek gösteriliyor · "+n+" gece · "+people+" kişi. Fiyatlar yalnızca arayüz örneğidir.";
- hotelGrid.innerHTML=items.length?items.map((h,i)=>'<article class="choice-card"><img src="'+hotelPhotos[h.photo]+'" alt="Örnek konaklama görseli" loading="lazy"><div class="choice-info"><span class="meta">'+h.stars+' ★ · '+({hotel:"OTEL",boutique:"BUTİK OTEL",pension:"PANSİYON",resort:"TATİL KÖYÜ"}[h.type])+'</span><h3>🏨 '+h.name+'</h3><p>'+h.desc+'</p><p><b>'+h.price.toLocaleString("tr-TR")+' ₺ / gece</b><br>'+h.feature+'<br><b>Örnek toplam: '+(h.price*n).toLocaleString("tr-TR")+' ₺</b></p><button data-hotel="'+i+'">＋ Konaklamama ekle</button></div></article>').join(""):'<p class="sub">Bu filtrelere uygun örnek seçenek bulunamadı. Bütçeyi artırmayı veya filtreleri değiştirmeyi dene.</p>';
- hotelGrid.querySelectorAll("[data-hotel]").forEach((b,i)=>b.onclick=()=>{
-  const h=items[i];selectedHotel={...h,city:c,nights:n,people};
-  $("selectedHotelBox").style.display="flex";
-  $("selectedHotelText").textContent=h.name+" · "+c+" · "+n+" gece · "+(h.price*n).toLocaleString("tr-TR")+" ₺ (örnek tutar)";
-  const label="🏨 Konaklama: "+h.name+" ("+c+")";
-  if(!route.includes(label))route.push(label);
-  renderRoute();b.textContent="✓ Seçildi";
- });
-}
+function renderHotels(){const c=hotelCity.value||"Antalya",items=(window.livePlaceResults||[]).filter(p=>p.kind==="hotel");$("hotelSummary").textContent=items.length+" gerçek harita kaydı bulundu. Tesisin kendi fotoğrafı kayıtta varsa gösterilir; fiyat ve oda müsaitliği doğrulanmaz.";if(!items.length){hotelGrid.innerHTML='<p class="sub">Bu şehir çevresinde isimli konaklama kaydı bulunamadı. Uydurma otel ve fiyat göstermiyoruz; başka şehir seçip deneyebilirsin.</p>';return;}hotelGrid.innerHTML=items.map((h,i)=>'<article class="choice-card"><div class="photo-missing" id="hotelphoto'+i+'">📷<br>Tesis fotoğrafı aranıyor…</div><div class="choice-info"><span class="meta">HARİTA KAYDI · KONAKLAMA</span><h3>🏨 '+h.title.replace(/[<>&]/g,"")+'</h3><p>'+h.desc.replace(/[<>&]/g,"")+(h.address?'<br>'+h.address.replace(/[<>&]/g,""):"")+'</p><p><b>Tesis kaydındaki özellikler:</b><br>'+[h.pool?"Havuz etiketi var":"",h.internet?"İnternet etiketi var":"",h.breakfast?"Kahvaltı etiketi var":"",h.stars?"Yıldız: "+h.stars:""].filter(Boolean).join(" · ")+'<br>Fiyat ve oda müsaitliği doğrulanmıyor.</p><button data-livehotel="'+i+'">＋ Rotama ekle</button></div></article>').join("");items.forEach((h,i)=>{const el=$("hotelphoto"+i);if(h.image&&h.image.startsWith("http"))el.outerHTML='<img src="'+h.image+'" alt="'+h.title+' tesis fotoğrafı" loading="lazy" style="width:100%;height:145px;object-fit:cover">';else el.innerHTML='📷<br>Bu tesisin kendi paylaştığı fotoğraf harita kaydında bulunmuyor.';});hotelGrid.querySelectorAll("[data-livehotel]").forEach((b,i)=>b.onclick=()=>{const h=items[i],label="🏨 "+h.title+" ("+c+")";if(!route.includes(label))route.push(label);selectedStops.push({name:h.title,lat:h.lat,lon:h.lon});addMapMarker(h.lat,h.lon,h.title,"Konaklama");renderRoute();b.textContent="✓ Rotaya eklendi";b.disabled=true;});}
 $("findHotels").onclick=renderHotels;
 hotelCity.addEventListener("change",renderHotels);
 $("clearHotelFilters").onclick=()=>{$("hotelBudget").value="";$("hotelType").value="all";$("hotelStars").value="0";$("hotelNights").value=2;$("hotelPeople").value=2;renderHotels();};
@@ -324,6 +285,8 @@ async function loadWeather(name,loc){
   $("weatherContent").innerHTML='<div style="width:100%"><div style="display:flex;align-items:center;gap:14px"><div style="font-size:48px">'+icon+'</div><div><strong style="font-size:25px">'+Math.round(c.temperature_2m)+'°C · '+(weatherNames[c.weather_code]||"Hava durumu")+'</strong><p>Hissedilen '+Math.round(c.apparent_temperature)+'°C · Nem %'+c.relative_humidity_2m+' · Rüzgâr '+Math.round(c.wind_speed_10m)+' km/sa</p></div></div><div style="display:flex;gap:8px;overflow-x:auto;margin-top:15px">'+forecast+'</div><p class="note">Kaynak: Open-Meteo · Tahmin verileri yaklaşık değerlerdir.</p></div>';
  }catch(e){$("weatherContent").innerHTML='<div><strong>Hava durumu şu anda alınamadı.</strong><p>Biraz sonra tekrar deneyebilirsin.</p></div>';}
 }
+async function drawTravelRoute(){initMap();const stops=selectedStops.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));if(stops.length<2){$("routeStatus").textContent="Güzergâh çizmek için en az iki gezi veya otel durağı ekle.";return;}$("routeStatus").textContent="Yol güzergâhı hesaplanıyor…";try{const coords=stops.map(p=>p.lon+","+p.lat).join(";"),url="https://router.project-osrm.org/route/v1/driving/"+coords+"?overview=full&geometries=geojson&steps=true",d=await(await fetch(url)).json();if(d.code!=="Ok")throw Error("route");const r=d.routes[0],line=r.geometry.coordinates.map(c=>[c[1],c[0]]);if(routeLine)travelMap.removeLayer(routeLine);routeLine=L.polyline(line,{color:"#397f83",weight:6,opacity:.85}).addTo(travelMap);travelMap.fitBounds(routeLine.getBounds(),{padding:[25,25]});$("routeStatus").textContent="Güzergâh hazır · yaklaşık "+(r.distance/1000).toFixed(1)+" km · "+Math.round(r.duration/60)+" dakika sürüş (trafik hariç).";$("routeSteps").innerHTML=stops.map((p,i)=>'<div class="check"><b>'+(i+1)+'.</b><span>'+p.name+'</span></div>').join("");}catch(e){$("routeStatus").textContent="Yol çizgisi şu anda hesaplanamadı. Biraz sonra tekrar dene.";}}
+$("drawRoute").onclick=drawTravelRoute;$("myLocation").onclick=()=>{if(!navigator.geolocation){$("routeStatus").textContent="Tarayıcı konum özelliğini desteklemiyor.";return;}$("routeStatus").textContent="Konum izni bekleniyor…";navigator.geolocation.getCurrentPosition(pos=>{const lat=pos.coords.latitude,lon=pos.coords.longitude;initMap();if(userMarker)travelMap.removeLayer(userMarker);userMarker=L.marker([lat,lon]).addTo(travelMap).bindPopup("Şu anki konumun").openPopup();travelMap.setView([lat,lon],14);$("routeStatus").textContent="Konumun uygulama içindeki haritada gösteriliyor.";},()=>{$("routeStatus").textContent="Konum alınamadı. Tarayıcı ayarlarından konum izni vermen gerekebilir."},{enableHighAccuracy:true,timeout:12000});};
 function initMap(){
  if(travelMap||!window.L)return;
  travelMap=L.map("travelMap").setView([39,35],5);
@@ -356,9 +319,9 @@ async function loadLivePlaces(name,loc){
    let kind="new",label="GEZİ NOKTASI",emoji="✨";
    if(tags.amenity==="restaurant"||tags.amenity==="cafe"){kind="restaurant";label="YEME İÇME";emoji="🍽️";}
    else if(tags.shop==="mall"){kind="mall";label="ALIŞVERİŞ";emoji="🛍️";}
-   else if(tags.tourism==="hotel"){kind="hotel";label="KONAKLAMA";emoji="🏨";}
+   else if(["hotel","hostel","guest_house","motel"].includes(tags.tourism)){kind="hotel";label="KONAKLAMA";emoji="🏨";}
    else if(tags.historic||tags.tourism==="museum"){kind="historic";label="TARİHİ / KÜLTÜREL";emoji="🏛️";}
-   return {title,kind,label,emoji,lat,lon,desc:tags.description||tags.cuisine||tags.tourism||"Harita kayıtlarından alınan yer bilgisi.",address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:city"]].filter(Boolean).join(" ")};
+   return {title,kind,label,emoji,lat,lon,desc:tags.description||tags.cuisine||tags.tourism||tags.leisure||"Harita kayıtlarından alınan yer bilgisi.",address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:city"]].filter(Boolean).join(" "),image:tags.image||"",pool:!!(tags.pool||tags.leisure==="swimming_pool"),internet:!!tags.internet_access,breakfast:!!tags.breakfast,stars:tags.stars||""};
   }).filter(Boolean).slice(0,100);
   window.livePlaceResults=places;
   renderLivePlaces(places);
@@ -372,7 +335,7 @@ function renderLivePlaces(places){
  $("choiceGrid").querySelectorAll("[data-live]").forEach((b,i)=>b.onclick=()=>{
   const p=filtered[i],label=p.title+" · "+catalogCity.value;
   if(!route.includes(label))route.push(label);
-  addMapMarker(p.lat,p.lon,p.title,p.label);renderRoute();b.textContent="✓ Eklendi";b.disabled=true;
+  selectedStops.push({name:p.title,lat:p.lat,lon:p.lon});addMapMarker(p.lat,p.lon,p.title,p.label);renderRoute();b.textContent="✓ Eklendi";b.disabled=true;
  });
 }
 async function loadCityData(name){
@@ -391,7 +354,7 @@ document.querySelectorAll("#kindFilters button").forEach(b=>b.onclick=()=>{
  if(window.livePlaceResults?.length)renderLivePlaces(window.livePlaceResults);else renderChoices();
 });
 $("findHotels").onclick=()=>{renderHotels();if(hotelCity.value)loadCityData(hotelCity.value);};
-hotelCity.addEventListener("change",()=>loadCityData(hotelCity.value));
+hotelCity.addEventListener("change",()=>{renderHotels();loadCityData(hotelCity.value);});
 initMap();
 loadCityData("Antalya");
 
