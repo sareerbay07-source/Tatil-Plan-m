@@ -40,7 +40,7 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
 <body>
 <header>
  <div class="top"><div class="brand">☀️ Tatil Planım <span>Hayalini kur, rotanı oluştur!</span></div>
- <nav><a href="#plan">Plan oluştur</a><a href="#kesfet">Keşfet</a><a href="#rota">Rotam</a><a href="#cantam">Tatil çantam</a></nav></div>
+ <nav><a href="#plan">Plan oluştur</a><a href="#kesfet">Keşfet</a><a href="#oteller">Oteller</a><a href="#rota">Rotam</a><a href="#cantam">Tatil çantam</a></nav></div>
  <div class="hero"><h1>Bir sonraki maceran<br>nerede olsun? 🌴</h1><p>Türkiye'nin 7 bölgesini ve 81 ilini keşfet. Bütçeni belirle, görmek istediklerini seç ve kendi tatil planını oluştur.</p></div>
 </header>
 <main>
@@ -79,6 +79,24 @@ footer{text-align:center;padding:22px;color:#84788f;font-size:12px}
   <p class="note">Hava durumu bağlantısı Meteoroloji Genel Müdürlüğü'ne yönlendirir. Bu dosyada canlı hava verisi gösterilmez.</p>
  </section>
 </div>
+
+
+<section class="panel section" id="oteller">
+ <div class="sectionhead"><div><h2>🏨 Otelini seç</h2><p class="sub" style="margin:4px 0 0">Tatil şehrine uygun konaklama seçeneklerini incele ve beğendiğini planına ekle.</p></div><span class="pill">Konaklama</span></div>
+ <div class="formgrid">
+  <div class="field"><label for="hotelCity">Şehir</label><select id="hotelCity"></select></div>
+  <div class="field"><label for="hotelNights">Gece sayısı</label><input id="hotelNights" type="number" min="1" max="30" value="2"></div>
+  <div class="field"><label for="hotelPeople">Kişi sayısı</label><input id="hotelPeople" type="number" min="1" max="20" value="2"></div>
+  <div class="field"><label for="hotelBudget">Gecelik oda bütçesi (₺)</label><input id="hotelBudget" type="number" min="0" placeholder="Örn. 3000"></div>
+  <div class="field"><label for="hotelType">Konaklama türü</label><select id="hotelType"><option value="all">Tümü</option><option value="hotel">Otel</option><option value="boutique">Butik otel</option><option value="pension">Pansiyon</option><option value="resort">Tatil köyü</option></select></div>
+  <div class="field"><label for="hotelStars">En az yıldız</label><select id="hotelStars"><option value="0">Fark etmez</option><option value="3">3 yıldız</option><option value="4">4 yıldız</option><option value="5">5 yıldız</option></select></div>
+ </div>
+ <div class="actions"><button id="findHotels">🔎 Otelleri göster</button><button class="secondary" id="clearHotelFilters">Filtreleri temizle</button></div>
+ <div id="hotelSummary" class="note">Şehir ve filtrelerini seçerek örnek konaklama seçeneklerini görüntüle.</div>
+ <div class="selection-grid" id="hotelGrid" style="margin-top:14px"></div>
+ <div id="selectedHotelBox" class="weather" style="display:none;margin-top:14px"><div><strong>✅ Seçtiğin konaklama</strong><p id="selectedHotelText"></p></div><button class="secondary" id="removeHotel">Seçimi kaldır</button></div>
+ <p class="note">Önemli: Bu bölüm şu anda tasarım ve filtreleri göstermek için örnek otel kartları ile çalışır. İsimler ve fiyatlar gerçek müsaitlik/rezervasyon teklifi değildir. Canlı otel adı, güncel fiyat ve oda müsaitliği göstermek için güvenilir bir konaklama sağlayıcısının API bağlantısı gerekir. Rezervasyon yapmaz.</p>
+</section>
 
 <section class="panel section" id="selections">
  <div class="sectionhead"><div><h2>🍴 Mekânını ve gezini seç</h2><p class="sub" style="margin:4px 0 0">Restoranları, tarihi yerleri, yeni keşifleri ve AVM'leri görselleriyle incele; seçtiklerini rotana ekle.</p></div><span class="pill">Seç ve rotana ekle</span></div>
@@ -162,6 +180,50 @@ $("packingList").innerHTML=pack.map((x,i)=>`<label class="check"><input type="ch
 function progress(){let n=document.querySelectorAll("[data-pack]:checked").length;$("packProgress").textContent=n+"/"+pack.length+" hazır";}
 document.querySelectorAll("[data-pack]").forEach(el=>el.addEventListener("change",()=>{saved[el.dataset.pack]=el.checked;localStorage.setItem("tatilCantam",JSON.stringify(saved));progress();}));
 progress();renderRoute();
+
+
+/* Otel seçimi: şu an örnek veriler kullanılır; gerçek rezervasyon verisi değildir. */
+const hotelCity=$("hotelCity"),hotelGrid=$("hotelGrid");
+all.forEach(c=>hotelCity.add(new Option(c,c)));
+hotelCity.value="Antalya";
+const hotelPhotos={
+ resort:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+ boutique:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80",
+ room:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
+ pool:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+};
+let selectedHotel=null;
+function hotelExamples(c){
+ return [
+  {name:c+" Sahil Oteli",type:"hotel",stars:4,price:3200,feature:"Kahvaltı • Wi-Fi • Resepsiyon",photo:"resort",desc:"Merkezi konum için örnek otel kartı."},
+  {name:c+" Butik Konak",type:"boutique",stars:3,price:2100,feature:"Wi-Fi • Aile odası • Teras",photo:"boutique",desc:"Daha küçük ve sakin konaklama konsepti."},
+  {name:c+" Tatil Resort",type:"resort",stars:5,price:5900,feature:"Havuz • Kahvaltı • Bahçe",photo:"pool",desc:"Tatil köyü konseptini gösteren örnek seçenek."},
+  {name:c+" Merkez Pansiyon",type:"pension",stars:2,price:1450,feature:"Wi-Fi • Merkezi konum",photo:"room",desc:"Ekonomik konaklama konsepti."}
+ ];
+}
+function renderHotels(){
+ const c=hotelCity.value||"Antalya",n=Math.max(1,Number($("hotelNights").value)||1),people=Math.max(1,Number($("hotelPeople").value)||1);
+ const budget=Number($("hotelBudget").value)||0,type=$("hotelType").value,stars=Number($("hotelStars").value)||0;
+ const items=hotelExamples(c).filter(h=>(!budget||h.price<=budget)&&(type==="all"||h.type===type)&&h.stars>=stars);
+ $("hotelSummary").textContent=items.length+" örnek seçenek gösteriliyor · "+n+" gece · "+people+" kişi. Fiyatlar yalnızca arayüz örneğidir.";
+ hotelGrid.innerHTML=items.length?items.map((h,i)=>'<article class="choice-card"><img src="'+hotelPhotos[h.photo]+'" alt="Örnek konaklama görseli" loading="lazy"><div class="choice-info"><span class="meta">'+h.stars+' ★ · '+({hotel:"OTEL",boutique:"BUTİK OTEL",pension:"PANSİYON",resort:"TATİL KÖYÜ"}[h.type])+'</span><h3>🏨 '+h.name+'</h3><p>'+h.desc+'</p><p><b>'+h.price.toLocaleString("tr-TR")+' ₺ / gece</b><br>'+h.feature+'<br><b>Örnek toplam: '+(h.price*n).toLocaleString("tr-TR")+' ₺</b></p><button data-hotel="'+i+'">＋ Konaklamama ekle</button></div></article>').join(""):'<p class="sub">Bu filtrelere uygun örnek seçenek bulunamadı. Bütçeyi artırmayı veya filtreleri değiştirmeyi dene.</p>';
+ hotelGrid.querySelectorAll("[data-hotel]").forEach((b,i)=>b.onclick=()=>{
+  const h=items[i];selectedHotel={...h,city:c,nights:n,people};
+  $("selectedHotelBox").style.display="flex";
+  $("selectedHotelText").textContent=h.name+" · "+c+" · "+n+" gece · "+(h.price*n).toLocaleString("tr-TR")+" ₺ (örnek tutar)";
+  const label="🏨 Konaklama: "+h.name+" ("+c+")";
+  if(!route.includes(label))route.push(label);
+  renderRoute();b.textContent="✓ Seçildi";
+ });
+}
+$("findHotels").onclick=renderHotels;
+hotelCity.addEventListener("change",renderHotels);
+$("clearHotelFilters").onclick=()=>{$("hotelBudget").value="";$("hotelType").value="all";$("hotelStars").value="0";$("hotelNights").value=2;$("hotelPeople").value=2;renderHotels();};
+$("removeHotel").onclick=()=>{
+ if(selectedHotel){const label="🏨 Konaklama: "+selectedHotel.name+" ("+selectedHotel.city+")";route=route.filter(x=>x!==label);}
+ selectedHotel=null;$("selectedHotelBox").style.display="none";renderRoute();renderHotels();
+};
+renderHotels();
 
 const catalogCity=$("catalogCity"),choiceGrid=$("choiceGrid");
 all.forEach(c=>catalogCity.add(new Option(c,c)));
