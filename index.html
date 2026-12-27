@@ -321,10 +321,10 @@ async function loadLivePlaces(name,loc){
    else if(tags.shop==="mall"){kind="mall";label="ALIŞVERİŞ";emoji="🛍️";}
    else if(["hotel","hostel","guest_house","motel"].includes(tags.tourism)){kind="hotel";label="KONAKLAMA";emoji="🏨";}
    else if(tags.historic||tags.tourism==="museum"){kind="historic";label="TARİHİ / KÜLTÜREL";emoji="🏛️";}
-   return {title,kind,label,emoji,lat,lon,desc:tags.description||tags.cuisine||tags.tourism||tags.leisure||"Harita kayıtlarından alınan yer bilgisi.",address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:city"]].filter(Boolean).join(" "),image:tags.image||"",pool:!!(tags.pool||tags.leisure==="swimming_pool"),internet:!!tags.internet_access,breakfast:!!tags.breakfast,stars:tags.stars||""};
+   return {title,kind,label,emoji,lat,lon,desc:tags.description||tags.cuisine||tags.tourism||tags.leisure||"Harita kayıtlarından alınan yer bilgisi.",address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:city"]].filter(Boolean).join(" "),image:tags.image||"",commons:tags.wikimedia_commons||"",phone:tags.phone||"",website:tags.website||"",opening:tags.opening_hours||"",pool:!!(tags.pool||tags.leisure==="swimming_pool"),internet:!!tags.internet_access,breakfast:!!tags.breakfast,stars:tags.stars||""};
   }).filter(Boolean).slice(0,100);
   window.livePlaceResults=places;
-  renderLivePlaces(places);
+  renderLivePlaces(places);renderHotels();
   places.forEach(p=>addMapMarker(p.lat,p.lon,p.title,p.label));
   if(!places.length)box.innerHTML='<p class="sub">Bu şehir çevresinde isimli yer bulunamadı. Başka bir şehir deneyebilirsin.</p>';
  }catch(e){box.innerHTML='<p class="sub">Canlı mekân verisi şu anda alınamadı. İnternet bağlantını kontrol edip tekrar şehir seç.</p>';}
